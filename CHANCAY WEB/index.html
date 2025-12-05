@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chancay — Mobiliario acogedor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FBF7F2; --card:#FFFFFF; --accent:#A84B39; --muted:#7A6A61; --glass: rgba(255,255,255,0.6);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial; background:linear-gradient(180deg,var(--bg),#F6F1EC); color:#2b2b2b; margin:0}
+
+    header{padding:36px 20px; display:flex; align-items:center; justify-content:space-between; max-width:var(--maxw); margin:0 auto}
+    .brand{display:flex; align-items:center; gap:14px}
+    .logo{width:56px;height:56px;border-radius:12px; background:linear-gradient(135deg,var(--accent),#7c3b2e); display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Playfair Display',serif}
+    nav a{margin-left:18px; text-decoration:none; color:var(--muted); font-weight:600}
+
+    .hero{max-width:var(--maxw); margin:12px auto; display:grid; grid-template-columns:1fr 460px; gap:28px; align-items:center; padding:22px}
+    .intro{padding:28px; background:var(--card); border-radius:16px; box-shadow:0 6px 20px rgba(30,20,15,0.06)}
+    h1{font-family:'Playfair Display',serif; font-size:34px; margin:0 0 8px; color:var(--accent)}
+    p.lead{color:var(--muted); margin:0 0 18px; line-height:1.5}
+    .cta{display:inline-block; background:var(--accent); color:white; padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:700}
+
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6)); border-radius:14px; padding:14px; box-shadow:0 10px 30px rgba(20,15,10,0.06)}
+    .panel img{width:100%; height:auto; border-radius:10px; display:block}
+
+    /* MATERIALS */
+    .materials{max-width:var(--maxw); margin:20px auto; display:flex; gap:12px; padding:12px}
+    .mat{flex:1; background:var(--card); border-radius:12px; padding:12px; text-align:center; box-shadow:0 6px 12px rgba(30,20,15,0.04); cursor:pointer; transition:.3s}
+    .mat:hover{transform:translateY(-4px); box-shadow:0 12px 22px rgba(0,0,0,0.08)}
+    .mat img{max-height:110px; object-fit:cover; border-radius:8px}
+    .mat h4{margin:8px 0 0; font-size:14px}
+
+    /* GALLERY */
+    .gallery{max-width:var(--maxw); margin:28px auto; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:0 12px 40px}
+    .gallery img{width:100%; height:220px; object-fit:cover; border-radius:10px; transition:transform .35s ease, box-shadow .25s}
+    .gallery img:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(20,10,5,0.12)}
+
+    footer{max-width:var(--maxw); margin:0 auto 60px; padding:22px; color:var(--muted); text-align:center}
+
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}.gallery{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:600px){.gallery{grid-template-columns:1fr}.materials{flex-direction:column}}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">C</div>
+      <div>
+        <div style="font-weight:700">CHANCAY</div>
+        <div style="font-size:12px;color:var(--muted)">Mobiliario con esencia de hogar</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#proyecto">Proyecto</a>
+      <a href="#materiales">Materiales</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#cotizacion">Adquirir</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <h1>CHANCAY — Casa, memoria y textura</h1>
+        <p class="lead">Chancay nace de una experiencia personal, lleva el nombre de la calle de casa de mis Abuelos. Este mueble está inspirado en  la calidez de una casa de abuelito; un espacio acogedor, familiar y lleno de recuerdos. Su esencia busca transmitir amor, cariño y nostalgia a través de un diseño que combina lo tradicional con lo contemporáneo.
+El mueble está fabricado en MDF de 15 mm con enchapado de listello, incorporando detalles de bejuco en sus puertas. Esta selección de materiales permite equilibrar la modernidad y lo antiguo, logrando un diseño atemporal que evoca cercanía y confianza.
+Chancay busca convertirse en un mueble que no solo cumpla una función práctica, sino que también evoque emociones, convirtiéndose en un vínculo entre generaciones y estilos de vida.
+Edad 25 en adelante, para personas que inician la construcción de su hogar, buscan piezas que transmitan calidez y personalidad.</p>
+
+        <a class="cta" href="#galeria">Ver galería</a>
+
+        <a class="cta" href="#cotizacion" style="background:#5a3ec8; margin-top:15px; display:inline-block;">
+          Adquirir
+        </a>
+
+        <div style="height:18px"></div>
+        <div class="info-card">
+          <strong>Dimensiones</strong>: 140 × 40 × 75 cm • <strong>Acabado</strong>: Listello / Palo de rosa / Catania / Laurel de Indias
+        </div>
+
+        <!-- ⭐ SECCIÓN: DIMENSIONES CON MODAL -->
+        <div style="margin-top:22px; text-align:center;">
+          <img id="dimImg" src="dimensiones.png" alt="Dimensiones del mueble"
+               style="max-width:260px; border-radius:10px; cursor:pointer;">
+        </div>
+        <!-- ⭐ FIN -->
+
+      </div>
+
+      <div class="panel tilt">
+        <img src="chancay_retouched.jpg" alt="Mueble Chancay - final" />
+      </div>
+    </section>
+
+    <section id="materiales" class="materials">
+
+      <div class="mat" data-render="render_listello.png">
+        <img src="63ae2a0e-53e5-41b6-b6ba-190b509c34e6.png" alt="Listello">
+        <h4>Listello</h4>
+      </div>
+
+      <div class="mat" data-render="render_palo_rosa.png">
+        <img src="039e7bbc-5906-4461-a999-f22aeb8702e3.png" alt="Palo de Rosa">
+        <h4>Palo de Rosa</h4>
+      </div>
+
+      <div class="mat" data-render="render_catania.png">
+        <img src="d6f124db-a554-4e7d-9786-87abe1df49fa.png" alt="Catania">
+        <h4>Catania</h4>
+      </div>
+
+      <div class="mat" data-render="render_laureldeindias.png">
+        <img src="material_laurel de indias.png" alt="Laurel de Indias">
+        <h4>Laurel de Indias</h4>
+      </div>
+
+    </section>
+
+    <section id="galeria" class="gallery">
+      <img src="ad35e2c0-c9ff-467b-80cd-9d8770ab046c.png" alt="render 1" />
+      <img src="4a497c60-0350-411b-aae3-9ee0eeafaac6.png" alt="foto original" />
+      <img src="chancay_retouched.jpg" alt="foto retoched" />
+    </section>
+
+    <section id="cotizacion" style="max-width:1100px; margin:40px auto; padding:28px; background:var(--card); border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,0.08);">
+      <h2 style="font-family:'Playfair Display',serif; color:var(--accent); margin-top:0;">Cotización</h2>
+      <p><strong>Mueble:</strong> Chancay</p>
+      <p><strong>Materiales:</strong> MDF 15 mm, enchapado listello, bejuco</p>
+      <p><strong>Incluye:</strong></p>
+      <ul>
+        <li>Acabado premium</li>
+        <li>Herrajes reforzados</li>
+        <li>Envío dentro de CDMX incluido</li>
+        <li>Garantía 6 meses</li>
+      </ul>
+      <p style="font-size:24px; font-weight:700; color:var(--accent);">Precio estimado: $7,800 MXN</p>
+    </section>
+
+  </main>
+
+  <footer id="contacto">
+    <div style="margin-bottom:12px">¿Quieres adaptar la pieza a tu espacio? <strong>Escríbeme</strong> — camisanq13@gmail.com</div>
+    <div style="font-size:13px">© CHANCAY • Proyecto de diseño industrial</div>
+  </footer>
+
+  <!-- ⭐ MODAL DE MATERIALES -->
+  <div id="materialModal" style="
+    position:fixed; inset:0; background:rgba(0,0,0,0.75);
+    display:none; align-items:center; justify-content:center; z-index:9999;">
+    <img id="materialRender" style="max-width:85%; max-height:85%; border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,0.5)">
+  </div>
+
+  <!-- ⭐ NUEVO MODAL PARA DIMENSIONES -->
+  <div id="dimModal" style="
+    position:fixed; inset:0; background:rgba(0,0,0,0.75);
+    display:none; align-items:center; justify-content:center; z-index:9999;">
+    <img id="dimModalImg" style="max-width:90%; max-height:90%; border-radius:12px; box-shadow:0 20px 50px rgba(0,0,0,0.45)">
+  </div>
+
+  <script>
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+      })
+    });
+
+    // Modal materiales
+    document.querySelectorAll('.mat').forEach(card => {
+      card.addEventListener('click', () => {
+        const renderSrc = card.getAttribute('data-render');
+        document.getElementById('materialRender').src = renderSrc;
+        document.getElementById('materialModal').style.display = 'flex';
+      });
+    });
+    document.getElementById('materialModal').addEventListener('click', () => {
+      document.getElementById('materialModal').style.display = 'none';
+    });
+
+    // ⭐ Modal de dimensiones
+    const dimImg = document.getElementById("dimImg");
+    const dimModal = document.getElementById("dimModal");
+    const dimModalImg = document.getElementById("dimModalImg");
+
+    dimImg.addEventListener("click", () => {
+      dimModalImg.src = dimImg.src;
+      dimModal.style.display = "flex";
+    });
+
+    dimModal.addEventListener("click", () => {
+      dimModal.style.display = "none";
+    });
+
+  </script>
+
+</body>
+</html>
+
